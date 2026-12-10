@@ -1,32 +1,48 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-syne);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --color-paper: #fbfaf6;
   --color-ink: #15161a;
-  --color-ivory: #f5f2ea;
-  --color-brand-red: #ff5a4e;
-  --color-brand-purple: #c46bcb;
+  --color-accent: #c8281f;
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-ivory);
-  font-family: var(--font-syne), Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif), Georgia, serif;
 }
 
-@keyframes slide {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(350%); }
+/* Staff: lines are ruled once, then a playhead sweeps and each note is written as it passes. */
+@keyframes rule {
+  from { stroke-dashoffset: 800; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes playhead {
+  from { transform: translateX(90px); }
+  to { transform: translateX(720px); }
+}
+@keyframes note {
+  0% { opacity: 0; transform: translateY(-7px); }
+  3%, 88% { opacity: 1; transform: translateY(0); }
+  96%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes tick {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(24deg); }
+}
+@keyframes caret {
+  50% { opacity: 0; }
 }
 
-@keyframes pulse-dot {
-  50% { opacity: 0.35; }
-}
-
-.progress-slide { animation: slide 2.4s ease-in-out infinite; }
-.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+.staff-line { stroke-dasharray: 800; animation: rule 1.4s ease-out both; }
+.playhead { animation: playhead 8s linear infinite; }
+.note { animation: note 8s linear infinite backwards; }
+.metronome-arm { transform-origin: 12px 21px; animation: tick 0.625s ease-in-out infinite alternate; }
+.caret { animation: caret 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress-slide { animation: none; transform: translateX(125%); }
-  .pulse-dot { animation: none; }
+  .staff-line, .note, .metronome-arm, .caret { animation: none; }
+  .playhead { display: none; }
 }
