@@ -28,10 +28,10 @@ export default function UnderConstruction() {
       </header>
 
       <div className="mx-auto grid w-full max-w-6xl flex-1 content-center gap-x-12 gap-y-10 px-6 py-10 sm:px-10 lg:grid-cols-12">
-        <h1 aria-label="We’re tuning up." className="text-[clamp(3.75rem,13vw,11rem)] leading-[0.86] tracking-[-0.03em] lg:col-span-12">
+        <h1 aria-label="We’re tuning up." className="text-[clamp(3.25rem,12vw,10rem)] font-bold leading-[0.9] tracking-[-0.045em] lg:col-span-12">
           {["We’re", "tuning", "up."].map((word, i) => (
             <span key={word} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] pr-[0.22em] align-bottom">
-              <span className={`rise ${i === 1 ? "italic text-accent" : ""}`} style={{ animationDelay: `${i * 0.12}s` }}>
+              <span className={`rise ${i === 1 ? "text-accent" : ""}`} style={{ animationDelay: `${i * 0.12}s` }}>
                 {word}
               </span>
             </span>
@@ -43,7 +43,7 @@ export default function UnderConstruction() {
         </div>
 
         <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-          <p className="text-xl leading-snug sm:text-2xl">
+          <p className="text-lg leading-snug sm:text-xl">
             Our new website is on its way. DMS Publishing manages music publishing for lyricists and
             composers.
           </p>

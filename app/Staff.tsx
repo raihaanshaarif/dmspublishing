@@ -45,7 +45,7 @@ export default function Staff() {
         {STAFF_LINES.map((y, i) => (
           <line key={y} x1="0" x2="800" y1={y} y2={y} className="staff-line" stroke="currentColor" strokeWidth="1.2" style={{ animationDelay: `${i * 0.12}s` }} />
         ))}
-        <g fontFamily="var(--font-serif), Georgia, serif" fontSize="33" fill="currentColor" textAnchor="middle">
+        <g fontFamily="var(--font-display), system-ui, sans-serif" fontWeight="700" fontSize="30" fill="currentColor" textAnchor="middle">
           <text x="40" y="43">4</text>
           <text x="40" y="67">4</text>
         </g>

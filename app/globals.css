@@ -15,7 +15,7 @@
 }
 
 @theme inline {
-  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
   --font-mono: var(--font-mono);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
@@ -25,7 +25,7 @@
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), system-ui, sans-serif;
 }
 
 /* Staff: lines are ruled once, then a playhead sweeps and each note is written as it passes. */
