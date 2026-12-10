@@ -1,16 +1,30 @@
 @import "tailwindcss";
 
+:root {
+  --paper: #fbfaf6;
+  --ink: #15161a;
+  --accent: #c8281f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121316;
+    --ink: #f3f0e8;
+    --accent: #ff6a5c;
+  }
+}
+
 @theme inline {
   --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
-  --color-paper: #fbfaf6;
-  --color-ink: #15161a;
-  --color-accent: #c8281f;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-serif), Georgia, serif;
 }
 
@@ -35,14 +49,23 @@ body {
 @keyframes caret {
   50% { opacity: 0; }
 }
+@keyframes rise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
 
 .staff-line { stroke-dasharray: 800; animation: rule 1.4s ease-out both; }
 .playhead { animation: playhead 8s linear infinite; }
 .note { animation: note 8s linear infinite backwards; }
 .metronome-arm { transform-origin: 12px 21px; animation: tick 0.625s ease-in-out infinite alternate; }
 .caret { animation: caret 1s steps(1) infinite; }
+.rise { display: inline-block; animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ticker { animation: ticker 40s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .staff-line, .note, .metronome-arm, .caret { animation: none; }
+  .staff-line, .note, .metronome-arm, .caret, .rise, .ticker { animation: none; }
   .playhead { display: none; }
 }

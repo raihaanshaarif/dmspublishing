@@ -18,7 +18,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "DMS Publishing — Under construction",
   description:
-    "DMS Publishing manages music publishing for lyricists, composers and musicians. Our new website is on its way.",
+    "DMS Publishing manages music publishing for lyricists and composers. Our new website is on its way.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
